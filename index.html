@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Graffiti Run Night CNN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Lalezar&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -30,6 +30,7 @@
   <div class="missions">
     <div data-i18n-html="title.m1"><b>★</b>Le canal</div><div data-i18n-html="title.m2"><b>★★</b>Manneken-Pis</div><div data-i18n-html="title.m3"><b>★★</b>Rue d'Aerschot</div><div data-i18n-html="title.m4"><b>★★★</b>Rue Neuve</div><div data-i18n-html="title.m5"><b>★★★</b>Le métro</div><div data-i18n-html="title.m6"><b>★★★★</b>Palais de Justice</div><div data-i18n-html="title.m7"><b>★★★★★</b>Atomium</div>
   </div>
+  <div class="field"><label for="langSel">LANGUE · LANGUAGE · TAAL · SPRACHE · اللغة</label><select id="langSel"><option value="fr">Français</option><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="ar">العربية</option></select></div>
   <div class="field"><label for="blaze" data-i18n="title.blazeLabel">TON BLAZE (il apparaît sur chaque mur)</label><input id="blaze" maxlength="7" value="DEMA" autocomplete="off" spellcheck="false"></div>
   <div class="field"><label data-i18n="title.styleLabel">TON STYLE (choisis avant de partir)</label><div class="styles" id="styles"></div></div>
   <div class="col"><button class="pink" id="btnStart" data-i18n="title.openMap">Ouvrir la carte de Bruxelles</button><button class="dark" id="btnHelp" data-i18n="btn.howTo">Comment jouer</button></div>
@@ -123,6 +124,10 @@
 
 <script src="js/i18n.js"></script>
 <script src="i18n/fr.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n/nl.js"></script>
+<script src="i18n/de.js"></script>
+<script src="i18n/ar.js"></script>
 <script src="js/game.js"></script>
 <link rel="stylesheet" href="css/extra.css">
 <div id="intro">

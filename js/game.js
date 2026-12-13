@@ -17,8 +17,13 @@ const FONT={A:'01110 10001 10001 11111 10001 10001 10001',B:'11110 10001 10001 1
 '0':'01110 10001 10011 10101 11001 10001 01110','1':'00100 01100 00100 00100 00100 00100 01110','2':'01110 10001 00001 00010 00100 01000 11111','3':'11110 00001 00001 01110 00001 00001 11110','4':'00010 00110 01010 10010 11111 00010 00010','5':'11111 10000 11110 00001 00001 10001 01110','6':'00110 01000 10000 11110 10001 10001 01110','7':'11111 00001 00010 00100 01000 01000 01000','8':'01110 10001 10001 01110 10001 10001 01110','9':'01110 10001 10001 01111 00001 00010 01100',
 ':':'00000 00100 00100 00000 00100 00100 00000','/':'00001 00010 00010 00100 01000 01000 10000','!':'00100 00100 00100 00100 00100 00000 00100','-':'00000 00000 00000 11111 00000 00000 00000','.':'00000 00000 00000 00000 00000 00000 00100',"'":'00100 00100 01000 00000 00000 00000 00000','+':'00000 00100 00100 11111 00100 00100 00000',' ':'00000 00000 00000 00000 00000 00000 00000'};
 for(const k in FONT)FONT[k]=FONT[k].split(' ');
-const textW=(s,sc=1)=>norm(s).length*6*sc-sc;
-function text(q,s,x,y,col='#fff',sc=1,sh=true){s=norm(s);if(sh)text(q,s,x+sc,y+sc,'#000',sc,false);q.fillStyle=col;
+/* Anything outside the 5x7 bitmap set (e.g. Arabic) goes through the Lalezar canvas font */
+const ARW=s=>/[^A-Z0-9 .,:!?'\/+\-]/.test(s);
+const MQ=document.createElement('canvas').getContext('2d');
+const textW=(s,sc=1)=>{s=norm(s);if(!ARW(s))return s.length*6*sc-sc;MQ.font=`${7*sc}px Lalezar, sans-serif`;return Math.ceil(MQ.measureText(s).width)+sc;};
+function ariText(q,s,x,y,col,sc,sh){q.save();q.font=`${7*sc}px Lalezar, sans-serif`;q.textBaseline='top';q.textAlign='left';
+ if(sh){q.fillStyle='#000';q.fillText(s,x+sc,y+sc);}q.fillStyle=col;q.fillText(s,x,y);q.restore();}
+function text(q,s,x,y,col='#fff',sc=1,sh=true){s=norm(s);if(ARW(s)){ariText(q,s,x,y,col,sc,sh);return;}if(sh)text(q,s,x+sc,y+sc,'#000',sc,false);q.fillStyle=col;
  for(let i=0;i<s.length;i++){const gl=FONT[s[i]];if(!gl)continue;for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(gl[r][c]==='1')q.fillRect(x+i*6*sc+c*sc,y+r*sc,sc,sc);}}
 
 /* ============ SPRITES ============ */

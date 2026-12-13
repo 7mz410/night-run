@@ -1404,13 +1404,14 @@ let last=performance.now(),acc=0;
 function frame(now){acc+=Math.min(100,now-last);last=now;while(acc>=1000/60){step();acc-=1000/60;}if(G.state==='title'&&G.lv)P.x=-999;if(G.state==='map')drawMap();else render();requestAnimationFrame(frame);}
 
 /* ============ INPUT ============ */
-const KM={ArrowLeft:'left',a:'left',q:'left',ArrowRight:'right',d:'right',ArrowUp:'up',w:'up',z:'up',ArrowDown:'down',s:'down',' ':'jump',k:'jump',x:'spray',j:'spray',X:'spray',Shift:'spray'};
+// e.code = physical key, so Space/X work on any layout (Arabic, AZERTY...). Arrows + WASD/ZQSD move.
+const KM={ArrowLeft:'left',KeyA:'left',KeyQ:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',KeyZ:'up',ArrowDown:'down',KeyS:'down',Space:'jump',KeyX:'spray'};
 addEventListener('keydown',e=>{if(document.activeElement&&document.activeElement.tagName==='INPUT'){if(e.key==='Enter')$('#btnStart').click();return;}
- const k=KM[e.key]||KM[e.key.toLowerCase()];if(k){kb[k]=true;e.preventDefault();}
+ const k=KM[e.code];if(k){kb[k]=true;e.preventDefault();}
  if((e.key==='p'||e.key==='P'||e.key==='Escape')&&(G.state==='play'))pause();
  if(G.state==='map'){if(e.key==='ArrowRight'||e.key==='ArrowDown'){G.mapSel=(G.mapSel+1)%LEVELS.length;updateMapInfo();}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){G.mapSel=(G.mapSel+LEVELS.length-1)%LEVELS.length;updateMapInfo();}if(e.key==='Enter')$('#btnGoSpot').click();return;}
  if(e.key==='Enter'){const o=document.querySelector('.ov.show button');if(o)o.click();}});
-addEventListener('keyup',e=>{const k=KM[e.key]||KM[e.key.toLowerCase()];if(k)kb[k]=false;});
+addEventListener('keyup',e=>{const k=KM[e.code];if(k)kb[k]=false;});
 addEventListener('blur',()=>{for(const k in kb)kb[k]=false;});
 const pad=$('#pad'),ptr=new Map();
 function keyAt(e){const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('[data-k]');return b?b.dataset.k:null;}

@@ -18,10 +18,10 @@ Rule: parallel tasks own separate files.
 - [ ] M2-3 Gallery screen
 
 ## M3 Mission loop for Brussels
-- [ ] M3-1 Flow state machine: Studio -> Briefing -> Mission -> Wall -> Impact
-- [ ] M3-2 Briefing screen per level (social issue: housing / right to the city)
-- [ ] M3-3 Wall: replace generated piece with player's studio piece
-- [ ] M3-4 Impact screen + neighbourhood change on revisit
+- [~] M3-1 Flow state machine: Studio -> Briefing -> Mission -> Wall -> Impact
+- [x] M3-2 Briefing screen per level (social issue: housing / right to the city)
+- [x] M3-3 Wall: replace generated piece with player's studio piece
+- [x] M3-4 Impact screen + neighbourhood change on revisit
 - [ ] M3-5 Investigation: NPC dialogue + find meaningful spots (simple, data-driven)
 
 ## M4 World map

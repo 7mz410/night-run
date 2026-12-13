@@ -5,3 +5,4 @@
 - 2026-12-13 M1-1 done: 191 keys; fixed 3 buttons where data-i18n overwrote JS labels; visible text identical to original
 - 2026-12-13 M1-2/3 done: 4 translations, check-i18n OK
 - 2026-12-13 M1-4 done; fixed mirrored pad + tiny Arabic text. Headless click issue was the intro overlay (#introSkip)
+- 2026-12-13 M3-2/3/4 done + studio i18n/handoff; e2e studio->wall test passes; 14 tests

@@ -1,8 +1,9 @@
 // Every key of fr must exist, be non-empty, and keep the same {placeholders} and <tags> in each language.
+// {s} (French plural suffix) is optional: languages may rephrase to avoid it.
 import fs from 'node:fs';
 const I18N = {};
 for (const l of ['fr', 'en', 'nl', 'de', 'ar']) new Function('I18N', fs.readFileSync(`i18n/${l}.js`, 'utf8'))(I18N);
-const marks = s => [...s.matchAll(/\{\w+\}|<\/?\w+/g)].map(m => m[0]).sort().join(' ');
+const marks = s => [...s.matchAll(/\{(?!s\})\w+\}|<\/?\w+/g)].map(m => m[0]).filter((x, i, a) => a.indexOf(x) === i).sort().join(' ');
 let bad = 0;
 for (const l of ['en', 'nl', 'de', 'ar']) for (const [k, v] of Object.entries(I18N.fr)) {
   const x = I18N[l]?.[k];

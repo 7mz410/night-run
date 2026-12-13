@@ -1,0 +1,7 @@
+- 2026-12-13 M0-1 split done, content verified identical, runtime unverified
+- 2026-12-13 M0-2 smoke test passes; real mouse click on title buttons blocked in headless, same in original
+- 2026-12-13 Hamza tested split build manually at localhost:8765: all OK (mouse click works)
+- 2026-12-13 M2-1/2 studio prototype done; fixed style picker layout + 360px overflow
+- 2026-12-13 M1-1 done: 191 keys; fixed 3 buttons where data-i18n overwrote JS labels; visible text identical to original
+- 2026-12-13 M1-2/3 done: 4 translations, check-i18n OK
+- 2026-12-13 M1-4 done; fixed mirrored pad + tiny Arabic text. Headless click issue was the intro overlay (#introSkip)

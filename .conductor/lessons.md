@@ -1,0 +1,1 @@
+- applyI18n() overwrites text JS already set. Elements whose text JS sets (btnNext, inName, inNum, musicBtn, ovText) must not carry data-i18n, or language switch must re-run the JS setters. Check before M1-4.

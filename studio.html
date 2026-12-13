@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calligraffiti Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header class="top">
+  <h1>Calligraffiti Studio</h1>
+</header>
+<main class="layout">
+  <section class="panel controls" aria-labelledby="h-compose">
+    <h2 id="h-compose">Compose</h2>
+
+    <div class="field">
+      <label for="text">Message</label>
+      <input id="text" type="text" dir="auto" maxlength="40" value="ART فن" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <span class="group-title" id="g-latin">Latin letters</span>
+      <div class="chips" role="group" aria-labelledby="g-latin" data-insert="latin"></div>
+    </div>
+
+    <div class="field">
+      <span class="group-title" id="g-arabic">Arabic letters</span>
+      <div class="chips rtl" role="group" aria-labelledby="g-arabic" data-insert="arabic"></div>
+    </div>
+
+    <div class="field">
+      <span class="group-title" id="g-sym">Symbols</span>
+      <div class="chips" role="group" aria-labelledby="g-sym" data-insert="symbols"></div>
+    </div>
+
+    <fieldset class="field styles">
+      <legend>Style</legend>
+      <div class="style-row">
+        <input type="radio" id="st-bubble" name="style" value="bubble" checked>
+        <label for="st-bubble">Bubble</label>
+        <input type="radio" id="st-wild" name="style" value="wildstyle">
+        <label for="st-wild">Wildstyle</label>
+        <input type="radio" id="st-calli" name="style" value="calligraphy">
+        <label for="st-calli">Calligraphy</label>
+      </div>
+    </fieldset>
+
+    <div class="field row">
+      <div>
+        <label for="fill">Fill colour</label>
+        <input id="fill" type="color" value="#ff4fa0">
+      </div>
+      <div>
+        <label for="outline">Outline colour</label>
+        <input id="outline" type="color" value="#111111">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="size">Size</label>
+      <input id="size" type="range" min="40" max="140" value="100">
+    </div>
+
+    <div class="field">
+      <label for="rot">Rotation (degrees)</label>
+      <input id="rot" type="range" min="-30" max="30" value="0">
+      <output for="rot" id="rotOut">0</output>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="save">Save piece</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel preview" aria-labelledby="h-preview">
+    <h2 id="h-preview">Wall preview</h2>
+    <canvas id="wall" width="512" height="256" aria-label="Preview of your calligraffiti piece"></canvas>
+  </section>
+
+  <section class="panel saved" aria-labelledby="h-saved">
+    <h2 id="h-saved">Saved pieces</h2>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="empty">No saved pieces yet.</p>
+  </section>
+</main>
+<script src="js/studio.js"></script>
+</body>
+</html>

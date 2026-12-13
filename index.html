@@ -21,18 +21,18 @@
     </div>
     <div class="ab"><button class="b" data-k="spray">SPRAY</button><button class="a" data-k="jump">SAUT</button></div>
   </div>
-  <div class="keys">Clavier : <b>← →</b> courir · <b>ESPACE</b> sauter · <b>X</b> spray (maintenir devant un mur) · <b>↑ ↓</b> échelles · <b>↓</b> se cacher · <b>↓ + ESPACE</b> descendre d'une passerelle · <b>P</b> pause</div>
+  <div class="keys" data-i18n-html="keys.html">Clavier : <b>← →</b> courir · <b>ESPACE</b> sauter · <b>X</b> spray (maintenir devant un mur) · <b>↑ ↓</b> échelles · <b>↓</b> se cacher · <b>↓ + ESPACE</b> descendre d'une passerelle · <b>P</b> pause</div>
 </div>
 
 <div class="ov show" id="ovTitle"><div class="card">
   <div class="logo">NIGHT RUN<small>UNDERGROUND GRAFFITI · BY DEMA CNN199</small></div>
-  <div class="sub">Bruxelles, une nuit, sept spots, une seule signature.<br>Cours, grimpe, cache-toi et laisse ton blaze du canal jusqu'à l'Atomium.</div>
+  <div class="sub" data-i18n-html="title.sub">Bruxelles, une nuit, sept spots, une seule signature.<br>Cours, grimpe, cache-toi et laisse ton blaze du canal jusqu'à l'Atomium.</div>
   <div class="missions">
-    <div><b>★</b>Le canal</div><div><b>★★</b>Manneken-Pis</div><div><b>★★</b>Rue d'Aerschot</div><div><b>★★★</b>Rue Neuve</div><div><b>★★★</b>Le métro</div><div><b>★★★★</b>Palais de Justice</div><div><b>★★★★★</b>Atomium</div>
+    <div data-i18n-html="title.m1"><b>★</b>Le canal</div><div data-i18n-html="title.m2"><b>★★</b>Manneken-Pis</div><div data-i18n-html="title.m3"><b>★★</b>Rue d'Aerschot</div><div data-i18n-html="title.m4"><b>★★★</b>Rue Neuve</div><div data-i18n-html="title.m5"><b>★★★</b>Le métro</div><div data-i18n-html="title.m6"><b>★★★★</b>Palais de Justice</div><div data-i18n-html="title.m7"><b>★★★★★</b>Atomium</div>
   </div>
-  <div class="field"><label for="blaze">TON BLAZE (il apparaît sur chaque mur)</label><input id="blaze" maxlength="7" value="DEMA" autocomplete="off" spellcheck="false"></div>
-  <div class="field"><label>TON STYLE (choisis avant de partir)</label><div class="styles" id="styles"></div></div>
-  <div class="col"><button class="pink" id="btnStart">Ouvrir la carte de Bruxelles</button><button class="dark" id="btnHelp">Comment jouer</button></div>
+  <div class="field"><label for="blaze" data-i18n="title.blazeLabel">TON BLAZE (il apparaît sur chaque mur)</label><input id="blaze" maxlength="7" value="DEMA" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label data-i18n="title.styleLabel">TON STYLE (choisis avant de partir)</label><div class="styles" id="styles"></div></div>
+  <div class="col"><button class="pink" id="btnStart" data-i18n="title.openMap">Ouvrir la carte de Bruxelles</button><button class="dark" id="btnHelp" data-i18n="btn.howTo">Comment jouer</button></div>
 </div></div>
 
 <div class="ov" id="ovMap"><div class="card mapcard">
@@ -40,14 +40,14 @@
   <div class="mapinfo">
     <div class="mi-l"><div class="mi-top"><span id="mpName">LE CANAL</span><span id="mpStars" class="mi-stars"></span></div>
     <div id="mpQ" class="mi-q"></div><div id="mpState" class="mi-st"></div><div id="mpDesc" class="mi-d"></div></div>
-    <div class="mi-r"><button class="pink" id="btnGoSpot">Y aller</button><button class="cyan" id="btnFinal" style="display:none">Galerie finale</button></div>
+    <div class="mi-r"><button class="pink" id="btnGoSpot" data-i18n="map.goSpot">Y aller</button><button class="cyan" id="btnFinal" style="display:none" data-i18n="map.final">Galerie finale</button></div>
   </div>
-  <div class="mi-foot"><button class="dark" id="btnMapBack">Blaze &amp; style</button><span>Touche un spot sur la carte · les lieux se débloquent au fil des réussites</span><button class="dark" id="btnReset">Effacer</button></div>
+  <div class="mi-foot"><button class="dark" id="btnMapBack" data-i18n-html="map.back">Blaze &amp; style</button><span data-i18n="map.hint">Touche un spot sur la carte · les lieux se débloquent au fil des réussites</span><button class="dark" id="btnReset" data-i18n="btn.reset">Effacer</button></div>
 </div></div>
 
 <div class="ov" id="ovHelp"><div class="card">
-  <h2>COMMENT JOUER</h2>
-  <div class="obj">
+  <h2 data-i18n="help.title">COMMENT JOUER</h2>
+  <div class="obj" data-i18n-html="help.obj1">
     <span>◀ ▶</span> courir · <span>SAUT</span> sauter (maintenir = plus haut)<br>
     <span>▲ ▼</span> monter / descendre les échelles<br>
     <span>SPRAY</span> maintenu devant un spot clignotant : ton tag se peint petit à petit<br>
@@ -55,84 +55,86 @@
     <span>▼</span> devant une benne, un buisson ou une zone d'ombre : tu te caches<br>
     <span>▼ + SAUT</span> sur une passerelle : descendre à travers
   </div>
-  <div class="obj">
+  <div class="obj" data-i18n-html="help.obj2">
     Les cônes de lumière montrent ce que voient les agents. Si on te voit : <span>!</span> et poursuite.<br>
     Peindre fait du bruit : les agents proches se retournent.<br>
     Les chiens courent plus vite que toi : grimpe ! Les drones donnent l'alerte.<br>
     Tague tous les spots de la mission pour ouvrir la sortie.<br>
     Chaque tag réussi devient ton point de reprise. Ramasse les bombes roses.
   </div>
-  <div class="obj">
+  <div class="obj" data-i18n-html="help.obj3">
     <span>LA NUIT SE DURCIT</span> : plus il y a d'étoiles, plus les agents sont rapides et voient loin.<br>
     Chaque tag réussi rend la sécurité plus nerveuse. Trop repéré : la jauge <span>ALERTE</span> se remplit et des renforts arrivent.<br>
     30 dernières secondes : l'aube approche, les agents accélèrent.<br>
     Tes vies et ta peinture restent d'une mission à l'autre (+15 peinture, +1 vie si mission sans arrestation). 3 arrestations : la nuit recommence.
   </div>
-  <div class="obj">
+  <div class="obj" data-i18n-html="help.obj4">
     <span>DÈS LA RUE D'AERSCHOT</span> : un tag commencé et abandonné <span>COULE</span> et perd du pourcentage. Ta bombe peut se <span>BOUCHER</span> : tape SPRAY 4 fois pour la secouer.<br>
     Chaque lieu a son piège : pluie et voitures, manifestation et bombe cyan, rames de métro, coupures de courant.<br>
     <span>BONUS</span> : après 2, 4 et 6 missions, choisis un bonus pour la nuit.<br>
     <span>BOSS</span> : signe les 7 spots pour affronter L'Effaceur au pied de l'Atomium.
     <span>SECRET</span> : une bulle mystérieuse apparaît parfois… elle cache une clé qui ouvre un spot caché, et une arme contre le boss.
   </div>
-  <div class="col"><button class="cyan" id="btnHelpClose">Compris</button></div>
+  <div class="col"><button class="cyan" id="btnHelpClose" data-i18n="btn.gotIt">Compris</button></div>
 </div></div>
 
 <div class="ov" id="ovIntro"><div class="card">
-  <div class="tag" id="inNum">MISSION 1/4</div>
-  <h2 id="inName">LE DÉPÔT</h2>
+  <div class="tag" id="inNum" data-i18n="intro.num">MISSION 1/4</div>
+  <h2 id="inName" data-i18n="intro.name">LE DÉPÔT</h2>
   <div class="sub" id="inDesc"></div>
   <div class="obj" id="inObj"></div>
-  <div class="col"><button class="pink" id="btnGo">C'est parti !</button></div>
+  <div class="col"><button class="pink" id="btnGo" data-i18n="btn.go">C'est parti !</button></div>
 </div></div>
 
 <div class="ov" id="ovDone"><div class="card">
-  <div class="tag" style="background:var(--grn);color:#111">MISSION RÉUSSIE</div>
+  <div class="tag" style="background:var(--grn);color:#111" data-i18n="done.tag">MISSION RÉUSSIE</div>
   <h2 id="dnName"></h2>
   <div class="gal" id="dnGal"></div>
   <div class="lines" id="dnLines"></div>
-  <div class="col"><button class="pink" id="btnNext">Mission suivante</button></div>
+  <div class="col"><button class="pink" id="btnNext" data-i18n="btn.next">Mission suivante</button></div>
 </div></div>
 
 <div class="ov" id="ovPerk"><div class="card">
-  <div class="tag" style="background:var(--yel);color:#111">BONUS DÉBLOQUÉ</div>
-  <h2>Choisis ton bonus</h2>
-  <div class="sub">Il reste actif pour toute la nuit.</div>
+  <div class="tag" style="background:var(--yel);color:#111" data-i18n="perk.tag">BONUS DÉBLOQUÉ</div>
+  <h2 data-i18n="perk.title">Choisis ton bonus</h2>
+  <div class="sub" data-i18n="perk.sub">Il reste actif pour toute la nuit.</div>
   <div class="col" id="perkBtns"></div>
 </div></div>
 
 <div class="ov" id="ovOver"><div class="card">
-  <div class="logo" style="font-size:24px">CONDAMNÉ !</div>
-  <div class="sub" id="ovText">La nuit s'arrête ici.</div>
-  <div class="col"><button class="pink" id="btnRetry">Réessayer la mission</button><button class="dark" id="btnMenu1">Carte</button><button style="display:none" id="btnOvMenuMap"></button></div>
+  <div class="logo" style="font-size:24px" data-i18n="over.title">CONDAMNÉ !</div>
+  <div class="sub" id="ovText" data-i18n="over.text">La nuit s'arrête ici.</div>
+  <div class="col"><button class="pink" id="btnRetry" data-i18n="btn.retry">Réessayer la mission</button><button class="dark" id="btnMenu1">Carte</button><button style="display:none" id="btnOvMenuMap"></button></div>
 </div></div>
 
 <div class="ov" id="ovWin"><div class="card">
-  <div class="logo" style="font-size:24px">LÉGENDE<small>DE LA NUIT</small></div>
+  <div class="logo" style="font-size:24px" data-i18n-html="win.logo">LÉGENDE<small>DE LA NUIT</small></div>
   <div class="sub" id="winText"></div>
   <div class="medal" id="medal"></div>
   <div class="gal big" id="winGal"></div>
   <div class="lines" id="winLines"></div>
-  <div class="col"><button class="pink" id="btnAgain">Rejouer</button><button class="dark" id="btnMenu2">Menu</button></div>
+  <div class="col"><button class="pink" id="btnAgain" data-i18n="btn.again">Rejouer</button><button class="dark" id="btnMenu2">Menu</button></div>
 </div></div>
 
 <div class="ov" id="ovPause"><div class="card">
-  <h2>PAUSE</h2>
-  <div class="col"><button class="cyan" id="btnResume">Reprendre</button><button class="dark" id="btnHelp2">Comment jouer</button><button class="dark" id="btnMenu3">Quitter</button></div>
+  <h2 data-i18n="pause.title">PAUSE</h2>
+  <div class="col"><button class="cyan" id="btnResume" data-i18n="btn.resume">Reprendre</button><button class="dark" id="btnHelp2" data-i18n="btn.howTo">Comment jouer</button><button class="dark" id="btnMenu3">Quitter</button></div>
 </div></div>
 
+<script src="js/i18n.js"></script>
+<script src="i18n/fr.js"></script>
 <script src="js/game.js"></script>
 <link rel="stylesheet" href="css/extra.css">
 <div id="intro">
   <canvas id="introCv" width="320" height="180"></canvas>
-  <button class="dark" id="introSkip">Passer ▶▶</button>
+  <button class="dark" id="introSkip" data-i18n="intro.skip">Passer ▶▶</button>
   <div id="introStart">
     <div class="t">NIGHT RUN</div>
-    <button class="pink" id="introPlay">▶ Lancer le générique</button>
-    <p>Monte le son · musique 98 BPM</p>
+    <button class="pink" id="introPlay" data-i18n="intro.play">▶ Lancer le générique</button>
+    <p data-i18n="intro.hint">Monte le son · musique 98 BPM</p>
   </div>
 </div>
-<button class="dark" id="musicBtn">♪ SON ON</button>
+<button class="dark" id="musicBtn" data-i18n="ui.sndOn">♪ SON ON</button>
 <script src="js/ui.js"></script>
 
 <script src="js/boot.js"></script>

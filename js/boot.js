@@ -1,3 +1,4 @@
+applyI18n();
 /* ===== Musique des niveaux : un breakbeat différent par spot ===== */
 window.LM=(()=>{
 'use strict';
@@ -53,31 +54,31 @@ const KEYS={rhodes:(t,c,d,v)=>rhodes(t,c,d,v,song.dub?echo:null),organ,strings,b
 /* --- morceaux : un par spot --- */
 const C=(r,c)=>({r,c});
 const SONGS={
- canal:{name:'Quai de nuit',bpm:88,swing:.18,keys:'rhodes',prog:[C(41,[56,60,63,67]),C(41,[56,60,63,67]),C(46,[56,61,65,72]),C(46,[56,61,65,72])],
+ canal:{name:t('song.canal'),bpm:88,swing:.18,keys:'rhodes',prog:[C(41,[56,60,63,67]),C(41,[56,60,63,67]),C(46,[56,61,65,72]),C(46,[56,61,65,72])],
   kick:[{0:1,10:.9},{0:1,3:.5,10:.9}],snare:[4,12],ghost:[{},{15:.2}],hat:'8',keysRh:[[0,2,1],[10,1,.7]],
   bassPat:[[0,0,3],[10,0,3],[14,'n',1]],lead:{inst:'vibe',notes:[[0,72,4],[6,75,4],[12,79,6],[20,77,4],[26,75,4]]}},
- manneken:{name:'Petit bonhomme funk',bpm:92,swing:.1,keys:'organ',prog:[C(43,[58,62,65,69]),C(48,[58,62,64,67]),C(43,[58,62,65,69]),C(48,[58,62,64,67])],
+ manneken:{name:t('song.manneken'),bpm:92,swing:.1,keys:'organ',prog:[C(43,[58,62,65,69]),C(48,[58,62,64,67]),C(43,[58,62,65,69]),C(48,[58,62,64,67])],
   kick:[{0:1,7:.6,10:.9},{0:1,2:.6,10:.8,13:.6}],snare:[4,12],ghost:[{7:.25,9:.3,15:.3},{7:.25,9:.3,15:.3}],hat:'16',open:6,
   keysRh:[[0,.35,1],[3,.25,.6],[6,.35,.9],[10,.45,.8]],bassPat:[[0,0,2],[3,12,1],[6,0,1],[7,7,1],[10,0,2],[13,10,1],[14,12,1]],scratch:true},
- aerschot:{name:'Talus sombre',bpm:95,swing:.12,keys:'strings',bass:'saw',kickLo:42,prog:[C(45,[57,60,64,71]),C(45,[57,60,64,71]),C(46,[58,62,64,69]),C(45,[57,60,64,71])],
+ aerschot:{name:t('song.aerschot'),bpm:95,swing:.12,keys:'strings',bass:'saw',kickLo:42,prog:[C(45,[57,60,64,71]),C(45,[57,60,64,71]),C(46,[58,62,64,69]),C(45,[57,60,64,71])],
   kick:[{0:1,9:.7,10:1},{0:1,10:1,14:.6}],snare:[4,12],ghost:[{},{11:.2}],hat:'8',keysRh:[[0,3.8,1]],
   bassPat:[[0,0,4],[6,0,1],[8,0,2],[11,1,1],[12,0,3]],lead:{inst:'pluck',notes:[[0,81,2],[3,82,2],[8,81,2],[14,76,4],[16,81,2],[19,82,2],[24,84,2],[28,82,4]]}},
- rueneuve:{name:'Le crew débarque',bpm:100,swing:.14,keys:'brass',prog:[C(36,[55,58,62,63]),C(44,[55,60,63,67]),C(41,[56,60,63,67]),C(43,[53,59,62,65])],
+ rueneuve:{name:t('song.rueneuve'),bpm:100,swing:.14,keys:'brass',prog:[C(36,[55,58,62,63]),C(44,[55,60,63,67]),C(41,[56,60,63,67]),C(43,[53,59,62,65])],
   kick:[{0:1,8:.7,10:.9},{0:1,3:.6,10:.9,11:.5}],snare:[4,12],clap:true,ghost:[{6:.2,15:.3},{6:.2,15:.3}],hat:'16',open:14,
   keysRh:[[0,.45,1],[3,.2,.7],[6,.45,.9],[11,.45,.8],[14,.2,.7]],bassPat:[[0,0,2],[3,0,1],[7,12,1],[10,0,2],[12,7,1],[14,'n',1]],scratch:true},
- metro:{name:'Dernière rame',bpm:104,swing:.06,keys:'rhodes',dub:true,prog:[C(39,[54,58,61,65]),C(39,[54,58,61,65]),C(47,[54,58,59,63]),C(46,[53,56,61,65])],
+ metro:{name:t('song.metro'),bpm:104,swing:.06,keys:'rhodes',dub:true,prog:[C(39,[54,58,61,65]),C(39,[54,58,61,65]),C(47,[54,58,59,63]),C(46,[53,56,61,65])],
   kick:[{0:1,6:.6,10:.9},{0:1,8:.7,11:.6,14:.5}],snare:[4,12],snareHz:2300,ghost:[{2:.2,9:.25,13:.25},{2:.2,9:.25,13:.25}],hat:'16',
   keysRh:[[0,.4,.9],[6,.4,.6],[12,.4,.7]],bassPat:[[0,0,1],[2,0,1],[4,12,1],[6,0,1],[8,0,1],[10,0,1],[12,12,1],[14,0,1]]},
- palais:{name:'Le géant de pierre',bpm:96,swing:.08,keys:'strings',kickLo:40,prog:[C(38,[57,62,65,69]),C(46,[58,62,65,70]),C(43,[58,62,67,70]),C(45,[57,61,64,67])],
+ palais:{name:t('song.palais'),bpm:96,swing:.08,keys:'strings',kickLo:40,prog:[C(38,[57,62,65,69]),C(46,[58,62,65,70]),C(43,[58,62,67,70]),C(45,[57,61,64,67])],
   kick:[{0:1,10:.8},{0:1,7:.6,10:.8}],snare:[4,12],ghost:[{},{15:.25}],hat:'ride',keysRh:[[0,3.8,1]],
   bassPat:[[0,0,6],[8,0,4],[14,'n',2]],arp:true},
- effaceur:{name:'Le grand nettoyage',bpm:112,swing:.04,keys:'organ',bass:'saw',kickLo:40,prog:[C(40,[55,59,62,67]),C(40,[55,59,62,67]),C(36,[55,60,64,67]),C(39,[54,58,63,66])],
+ effaceur:{name:t('song.effaceur'),bpm:112,swing:.04,keys:'organ',bass:'saw',kickLo:40,prog:[C(40,[55,59,62,67]),C(40,[55,59,62,67]),C(36,[55,60,64,67]),C(39,[54,58,63,66])],
   kick:[{0:1,3:.6,8:.8,10:1},{0:1,2:.7,8:.8,10:1,14:.6}],snare:[4,12],clap:true,ghost:[{7:.5,9:.4,15:.6},{7:.6,11:.4,13:.5,15:.7}],hat:'16',open:6,
   keysRh:[[0,.3,1],[3,.3,.8],[6,.3,.9],[10,.5,1],[13,.3,.7]],bassPat:[[0,0,1],[2,0,1],[3,12,1],[6,0,1],[8,0,1],[10,0,1],[11,12,1],[14,'n',2]],arp:true,scratch:true},
- senne:{name:'Sous les voûtes',bpm:86,swing:.16,keys:'rhodes',dub:true,kickLo:40,prog:[C(40,[55,59,62,66]),C(40,[55,59,62,66]),C(36,[55,59,64,67]),C(38,[54,57,62,66])],
+ senne:{name:t('song.senne'),bpm:86,swing:.16,keys:'rhodes',dub:true,kickLo:40,prog:[C(40,[55,59,62,66]),C(40,[55,59,62,66]),C(36,[55,59,64,67]),C(38,[54,57,62,66])],
   kick:[{0:1,10:.9},{0:1,7:.5,10:.9}],snare:[4,12],snareHz:1500,ghost:[{},{15:.25}],hat:'8',keysRh:[[0,.5,.8],[10,.5,.6]],
   bassPat:[[0,0,4],[7,0,1],[10,0,3],[14,'n',1]],lead:{inst:'vibe',notes:[[0,71,6],[8,74,4],[14,69,6],[22,67,8]]}},
- atomium:{name:'Neuf boules au lever du jour',bpm:110,swing:.04,keys:'strings',prog:[C(40,[55,59,62,66]),C(36,[55,59,64,67]),C(38,[54,57,59,62]),C(35,[54,57,62,66])],
+ atomium:{name:t('song.atomium'),bpm:110,swing:.04,keys:'strings',prog:[C(40,[55,59,62,66]),C(36,[55,59,64,67]),C(38,[54,57,59,62]),C(35,[54,57,62,66])],
   kick:[{0:1,2:.8,10:.9,11:.7},{0:1,2:.8,10:.9}],snare:[4,12],ghost:[{7:.5,9:.4,14:.5},{7:.7,9:.6,15:.8}],hat:'16',open:14,keysRh:[[0,3.8,.8]],
   bassPat:[[0,0,2],[3,0,1],[6,12,1],[8,0,2],[11,0,1],[14,7,2]],arp:true,scratch:true}
 };

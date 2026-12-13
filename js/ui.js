@@ -181,7 +181,7 @@ function fadeMusic(sec=1.6){
  setTimeout(()=>{if(!playing){clearInterval(timer);if(crackSrc){crackSrc.stop();crackSrc=null;}}},sec*1000+100);
  $('#musicBtn').style.display='none';
 }
-$('#musicBtn').onclick=()=>{muted=!muted;if(window.LM)LM.setMute(muted);if(AC){const n=AC.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setTargetAtTime(muted?0:1,n,.05);}$('#musicBtn').textContent=muted?'♪ SON OFF':'♪ SON ON';};
+$('#musicBtn').onclick=()=>{muted=!muted;if(window.LM)LM.setMute(muted);if(AC){const n=AC.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setTargetAtTime(muted?0:1,n,.05);}$('#musicBtn').textContent=muted?t('ui.sndOff'):t('ui.sndOn');};
 
 /* ===================== IMAGES ===================== */
 function hash(x,y,k){let h=(x*374761393+y*668265263+k*1442695041)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296;}
@@ -212,7 +212,7 @@ function drawBg(){
   if(h>.9){q.fillStyle='rgba(0,0,0,.25)';q.fillRect(x+off+2,WALL0+r*bh+2,bw-4,bh-4);}}}
  q.fillStyle='#4a4555';q.fillRect(0,WALL0-6,W,8);q.fillStyle='#6a6575';q.fillRect(0,WALL0-6,W,2);
  // vieux tags pâles
- q.globalAlpha=.14;q.font="34px 'PermanentMarker',cursive";q.fillStyle='#9fd8ff';q.fillText('BXL',60,430);q.fillStyle='#ffd0e8';q.fillText('1998',820,215);q.font="22px 'PermanentMarker',cursive";q.fillStyle='#fff';q.fillText('crew',700,460);q.globalAlpha=1;
+ q.globalAlpha=.14;q.font="34px 'PermanentMarker',cursive";q.fillStyle='#9fd8ff';q.fillText(t('title.city'),60,430);q.fillStyle='#ffd0e8';q.fillText('1998',820,215);q.font="22px 'PermanentMarker',cursive";q.fillStyle='#fff';q.fillText('crew',700,460);q.globalAlpha=1;
  // trottoir
  gr=q.createLinearGradient(0,WALL1,0,H);gr.addColorStop(0,'#3d3854');gr.addColorStop(1,'#1d1a2e');q.fillStyle=gr;q.fillRect(0,WALL1,W,H-WALL1);
  q.fillStyle='#55507a';q.fillRect(0,WALL1,W,3);for(let x=0;x<W;x+=80){q.fillStyle='#2a2640';q.fillRect(x,WALL1+3,2,H);}
@@ -275,7 +275,7 @@ function frame(){
  const lg=g.createRadialGradient(122,205,4,140,300,300);lg.addColorStop(0,`rgba(255,200,110,${.32+.18*pulse})`);lg.addColorStop(1,'rgba(255,200,110,0)');
  g.fillStyle=lg;g.fillRect(0,150,520,H-150);
  // texte d'ouverture
- if(b<2.1){const L=['BRUXELLES · 23:00','UNE NUIT, SEPT SPOTS'];let n=Math.floor(Math.max(0,b-.25)*22);g.font="24px 'Press Start 2P',monospace";g.textAlign='left';
+ if(b<2.1){const L=[t('title.time'),t('title.tag')];let n=Math.floor(Math.max(0,b-.25)*22);g.font="24px 'Press Start 2P',monospace";g.textAlign='left';
   g.globalAlpha=b>1.8?Math.max(0,(2.1-b)/.3):1;
   L.forEach((txt,i)=>{const k=Math.max(0,Math.min(txt.length,n));n-=txt.length;const x=Math.round((W-txt.length*24)/6)*3,y=297+i*39,sh=txt.slice(0,k);
    g.fillStyle='#000';g.fillText(sh,x+3,y+3);g.fillStyle=i?'#ff3fa4':'#2de2e6';g.fillText(sh+(k<txt.length&&k>0&&Math.floor(t*6)%2?'_':''),x,y);});g.globalAlpha=1;}
@@ -309,7 +309,7 @@ function frame(){
    g.fillStyle=fresh?'#fff':col;g.fillText(ch,x,yb);}
   if(ns>=sgTxt.length){const ux=x0+3*24,uw=11*24;g.fillStyle='#000';g.fillRect(ux,yb+9,uw,6);g.fillStyle='#ffd319';g.fillRect(ux+3,yb+9,uw-6,3);}}
  // appel à jouer
- if(b>7){g.setTransform(1,0,0,1,0,0);if(Math.floor(t*2.2)%2===0){g.font="24px 'Press Start 2P',monospace";g.textAlign='left';g.fillStyle='#000';g.fillText('APPUIE POUR JOUER',279,528);g.fillStyle='#ffd319';g.fillText('APPUIE POUR JOUER',276,525);}}
+ if(b>7){g.setTransform(1,0,0,1,0,0);if(Math.floor(t*2.2)%2===0){g.font="24px 'Press Start 2P',monospace";g.textAlign='left';g.fillStyle='#000';g.fillText(t('title.press'),279,528);g.fillStyle='#ffd319';g.fillText(t('title.press'),276,525);}}
  // grain
  g.setTransform(1,0,0,1,0,0);out.imageSmoothingEnabled=false;out.drawImage(full,0,0,320,180);out.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<25;i++)out.fillRect(Math.floor(Math.random()*320),Math.floor(Math.random()*180),1,1);
 }
@@ -335,7 +335,7 @@ addEventListener('keydown',e=>{
 // la musique s'arrête quand on part sur la carte
 $('#btnStart').addEventListener('click',()=>fadeMusic(1.6));
 // revoir le générique depuis l'écran titre
-const rb=document.createElement('button');rb.className='dark';rb.textContent='Revoir le générique';
+const rb=document.createElement('button');rb.className='dark';rb.textContent=t('btn.rewatch');
 rb.onclick=()=>{intro.style.display='flex';intro.classList.remove('hide');play();};
 $('#btnHelp').after(rb);
 requestAnimationFrame(frame);

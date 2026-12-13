@@ -75,4 +75,4 @@ select{font-family:inherit;font-size:9px;padding:8px;background:#000;color:var(-
 [lang=ar] *{font-family:Lalezar,sans-serif;letter-spacing:0}
 [lang=ar] body,[lang=ar] .sub,[lang=ar] .obj,[lang=ar] .lines,[lang=ar] .mi-d,[lang=ar] .mi-q,[lang=ar] .keys,[lang=ar] .field label,[lang=ar] .logo,[lang=ar] h2{line-height:1.8}
 #pad{direction:ltr}
-[lang=ar] .ov *{font-size-adjust:.42;line-height:1.7}
+[lang=ar] .ov,[lang=ar] .ov *{font-size-adjust:.42;line-height:normal}

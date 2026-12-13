@@ -1,0 +1,1 @@
+- 2026-12-13 · v1 = Brussels only, local gallery, machine translation all langs, repo name stays · Hamza sign-off

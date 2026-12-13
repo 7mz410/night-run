@@ -308,6 +308,19 @@ const LEVELS=[
 const ET={cop:{w:10,h:22,sp:.55,ch:1.35,range:110},guard:{w:10,h:22,sp:.5,ch:1.3,range:100},secu:{w:10,h:22,sp:.6,ch:1.45,range:125},dog:{w:18,h:12,sp:.8,ch:2.05,range:80},boss:{w:12,h:22,sp:.55,ch:1.85,range:125},drone:{w:16,h:8,sp:.7,ch:.7,range:130}};
 function mkEnemy(type,x,f,x0,x1){const t=ET[type];const e={type,...t,x:x*TS,y:type==='drone'?f*TS:f*TS-t.h,x0:x0*TS,x1:(x1+1)*TS,dir:-1,state:'patrol',timer:0,anim:0,lastX:0,pause:0,excl:0,alarm:0};e.sx=e.x;e.sy=e.y;return e;}
 
+let PLAYER_IMG=null;
+/* player's Studio piece (gw.current, else newest); resolves with the image or null */
+function loadPlayerPiece(){
+ let list=[],cur=null;try{list=JSON.parse(localStorage.getItem('gw.pieces')||'[]');cur=localStorage.getItem('gw.current');}catch(e){}
+ const p=Array.isArray(list)?(list.find(x=>x&&x.id===cur)||list.reduce((a,x)=>(x&&x.png&&(!a||(x.created||0)>(a.created||0))?x:a),null)):null;
+ if(!p||!p.png){PLAYER_IMG=null;return Promise.resolve(null);}
+ const img=new Image();img.src=p.png;
+ return img.decode().then(()=>(PLAYER_IMG=img)).catch(()=>(PLAYER_IMG=null));}
+/* aspect-fit the player piece into a w×h canvas, smoothed (downscale) */
+function playerPieceCanvas(w,h){
+ const c=mk(w,h),q=c.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';
+ const k=Math.min(w/PLAYER_IMG.naturalWidth,h/PLAYER_IMG.naturalHeight),dw=PLAYER_IMG.naturalWidth*k,dh=PLAYER_IMG.naturalHeight*k;
+ q.drawImage(PLAYER_IMG,(w-dw)/2,(h-dh)/2,dw,dh);return c;}
 function buildLevel(i){
  const D=LEVELS[i],w=D.w,h=D.h||14,F=h-2,grid=[...Array(h)].map(()=>Array(w).fill('.'));
  const lv={i,def:D,w,h,g:grid,theme:D.theme,spots:[],hides:[],cans:[],enemies:[],deco:[],start:{x:2,f:F},exit:null};
@@ -356,7 +369,7 @@ function buildLevel(i){
   exit(x,f=F){lv.exit={x:x*TS,y:(f-3)*TS,w:2*TS,h:3*TS};}
  };
  D.build(B,F);
- lv.spots.forEach((s,k)=>{s.piece=makePiece(s.crew?s.crew.name:G.blaze,s.w,s.h,PALS[(i*3+k)%PALS.length],i*10+k+1,s.crew?['tag','throw','block','piece'][k%4]:G.style);});
+ lv.spots.forEach((s,k)=>{if(!s.crew&&PLAYER_IMG){s.piece=playerPieceCanvas(s.w,s.h);return;}s.piece=makePiece(s.crew?s.crew.name:G.blaze,s.w,s.h,PALS[(i*3+k)%PALS.length],i*10+k+1,s.crew?['tag','throw','block','piece'][k%4]:G.style);});
  lv.layer=drawLayer(lv);lv.par=makeParallax(lv.theme);
  return lv;}
 const tile=(lv,x,y)=>(x<0||x>=lv.w)?'#':(y<0||y>=lv.h)?'.':lv.g[y][x];
@@ -858,6 +871,10 @@ function startLevel(i,fresh){
  const lv=G.lv;G.check={x:lv.start.x*TS+3,y:lv.start.f*TS-P.h};respawn(true);
  const D=lv.def;$('#inNum').textContent=`${D.quartier.toUpperCase()} · ${'★'.repeat(D.stars)}`;$('#inName').textContent=D.name;$('#inDesc').textContent=D.desc;
  $('#inObj').innerHTML=t('intro.objHtml',{obj:D.obj,style:STY[G.style].name,info:STY[G.style].info,time:D.time});
+ $('#inIssue').textContent=t('lv.'+D.id+'.issue');
+ const th=$('#inPiece');th.innerHTML='';
+ if(PLAYER_IMG){const im=new Image();im.src=PLAYER_IMG.src;im.alt='';im.style.cssText='width:160px;height:80px;display:block;border:2px solid currentColor';th.appendChild(im);}
+ else{const a=document.createElement('a');a.href='studio.html';a.textContent=t('intro.noPiece');th.appendChild(a);}
  showOv('ovIntro');G.state='intro';
 }
 function respawn(full){
@@ -1271,7 +1288,7 @@ function levelDone(){
  window.LM&&LM.stop(1.4);G.state='done';const lv=G.lv,tl=Math.max(0,Math.floor((lv.def.time*60-G.time)/60)),tb=tl*5,cb=G.caughtLevel===0?300:0;G.score+=tb+cb;
  beep(523,.12);setTimeout(()=>beep(659,.12),120);setTimeout(()=>beep(784,.12),240);setTimeout(()=>beep(1046,.25),360);
  lv.spots.forEach(s=>G.allPieces.push({c:pieceSnapshot(lv,s),name:lv.def.name}));
- $('#dnName').textContent=lv.def.name;const gal=$('#dnGal');gal.innerHTML='';lv.spots.forEach(s=>gal.appendChild(pieceSnapshot(lv,s)));
+ $('#dnName').textContent=lv.def.name;$('#dnImpact').textContent=t('lv.'+lv.def.id+'.impact');const gal=$('#dnGal');gal.innerHTML='';lv.spots.forEach(s=>gal.appendChild(pieceSnapshot(lv,s)));
  $('#dnLines').innerHTML=[[STY[G.style].name,`${lv.spots.length} × ${STY[G.style].pts}`],[t('win.timeBonus',{t:tl}),tb],[t('win.stealth'),cb?'300':t('win.caughtZero')],['SCORE',G.score]].map(([a,b],k)=>`<div class="${k===3?'tot':''}"><span>${a}</span><span>${b}</span></div>`).join('');
  G.prog.done[lv.def.id]=true;if(lv.def.id==='senne'&&!G.prog.indelible){G.prog.indelible=true;setTimeout(()=>toast(t('msg.indelGot'),'#b46cff'),700);}{const bonus=G.caughtLevel===0&&G.lives<maxLives();G.prog.carry={lives:Math.min(maxLives(),G.lives+(bonus?1:0)),paint:Math.min(100,Math.round(G.paint)+15)};if(bonus)setTimeout(()=>toast(t('msg.noCaught'),'#7cff4f'),600);}G.prog.best[lv.def.id]=Math.max(G.prog.best[lv.def.id]||0,G.score);saveProg();
  $('#btnNext').textContent=doneCount()===NMAIN()?t('btn.seeFinal'):t('btn.backToMap');
@@ -1279,7 +1296,7 @@ function levelDone(){
 function pieceSnapshot(lv,s){const c=mk(s.w+16,s.h+16),q=c.getContext('2d');q.imageSmoothingEnabled=false;q.drawImage(lv.layer,s.x-8,s.y-8,s.w+16,s.h+16,0,0,s.w+16,s.h+16);q.drawImage(s.piece,8,8);return c;}
 function gameOver(){window.LM&&LM.stop(.25);G.state='judge';G.judgeT=0;G.judgeFx={flash:0,shake:0,parts:[],bangs:0};G.prog.carry=null;saveProg();G.prog.best=G.prog.best||{};hideOv();$('#ovText').textContent=t('judge.text',{mission:G.lv.def.name,score:G.score});}
 function victory(){window.LM&&LM.stop(1);G.state='win';const s=LEVELS.reduce((a,l)=>a+(G.prog.best[l.id]||0),0);
- G.allPieces=[];LEVELS.forEach((l,i)=>{if(l.hidden&&!G.prog.done[l.id])return;const n=countSpots(l);for(let k=0;k<n;k++){const c=mk(112,64),q=c.getContext('2d');px(q,0,0,112,64,'#55545f');noise(q,0,0,112,64,['#4a4954','#62616c'],400,i*9+k);q.drawImage(makePiece(G.blaze,96,48,PALS[(i*3+k)%PALS.length],i*10+k+1,G.style),8,8);text(q,norm(l.short).slice(0,17),3,56,'#fff',1);G.allPieces.push({c});}});
+ G.allPieces=[];LEVELS.forEach((l,i)=>{if(l.hidden&&!G.prog.done[l.id])return;const n=countSpots(l);for(let k=0;k<n;k++){const c=mk(112,64),q=c.getContext('2d');px(q,0,0,112,64,'#55545f');noise(q,0,0,112,64,['#4a4954','#62616c'],400,i*9+k);q.drawImage(PLAYER_IMG?playerPieceCanvas(96,48):makePiece(G.blaze,96,48,PALS[(i*3+k)%PALS.length],i*10+k+1,G.style),8,8);text(q,norm(l.short).slice(0,17),3,56,'#fff',1);G.allPieces.push({c});}});
  $('#winText').textContent=t('win.text',{blaze:G.blaze,n:G.allPieces.length,style:STY[G.style].name.toLowerCase()});
  const base=STY[G.style].pts*G.allPieces.length;$('#medal').textContent=s>=base+5200?t('win.rankKing'):s>=base+3400?t('win.rankLegend'):t('win.rankToy');
  const gal=$('#winGal');gal.innerHTML='';G.allPieces.forEach(p=>gal.appendChild(p.c));
@@ -1414,7 +1431,7 @@ $('#btnHelpClose').onclick=()=>showOv(G.helpFrom||'ovTitle');
 $('#btnGo').onclick=()=>{hideOv();G.state='play';beep(784,.1);if(window.LM){LM.play(G.lv.def.id);const so=LM.SONGS[G.lv.def.id];if(so)toast('♪ '+so.name,'#2de2e6');}};
 $('#btnNext').onclick=()=>{const go=()=>{if(doneCount()===NMAIN()&&!G.finalSeen){G.finalSeen=1;victory();}else openMap();};if(perkDue())showPerk(go);else go();};
 $('#btnRetry').onclick=()=>startMission(G.li);
-function startMission(i){const c=G.prog.carry;G.lives=c?Math.min(maxLives(),c.lives):maxLives();G.paint=c?c.paint:60;G.score=0;startLevel(i,true);}
+async function startMission(i){await loadPlayerPiece();const c=G.prog.carry;G.lives=c?Math.min(maxLives(),c.lives):maxLives();G.paint=c?c.paint:60;G.score=0;startLevel(i,true);}
 $('#btnGoSpot').onclick=()=>{const l=LEVELS[G.mapSel];if(unlocked(l)){beep(784,.1);startMission(G.mapSel);}};
 $('#btnFinal').onclick=()=>victory();
 $('#btnMapBack').onclick=()=>{G.state='title';G.lv=buildLevel(2);G.cam.y=0;showOv('ovTitle');};
@@ -1435,9 +1452,10 @@ function renderStyles(){const bl=(norm($('#blaze').value).replace(/[^A-Z0-9]/g,'
   b.onclick=()=>{G.style=k;beep(700,.05);renderStyles();};box.appendChild(b);});}
 $('#blaze').addEventListener('input',renderStyles);renderStyles();
 Promise.all(["'TitanOne'","'ArchivoBlack'","'PermanentMarker'"].map(f=>document.fonts.load('40px '+f).catch(()=>{}))).then(()=>renderStyles());
-window.__G=G;window.__P=P;window.__kb=kb;window.__start=startLevel;
+window.__G=G;window.__P=P;window.__kb=kb;window.__start=startLevel;window.__done=levelDone;
 
 loadProg();renderStyles();
+loadPlayerPiece();
 G.lv=buildLevel(2);
 requestAnimationFrame(frame);
 })();

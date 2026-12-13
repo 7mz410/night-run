@@ -21,6 +21,11 @@ html, body {
 
 .top { padding: var(--gap) var(--gap) 0; }
 .top h1 { margin: 0; font: 700 1.25rem/1.4 "ArchivoBlack", system-ui, sans-serif; }
+.top-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-block-start: 8px; }
+.lang-field { min-width: 0; }
+.lang-field label { display: block; color: var(--muted); font-size: 0.8rem; margin-block-end: 4px; }
+.lang-field select { min-height: 44px; padding-inline: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.back { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; color: var(--text); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
 
 .layout {
   display: grid;
@@ -186,4 +191,4 @@ button, input:focus-visible, canvas:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
-#wall { max-width: 100%; height: auto; }
+#wall { max-width: 100%; height: auto; direction: ltr; }

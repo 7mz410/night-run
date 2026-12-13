@@ -40,10 +40,13 @@
   }
 
   // Draws one piece centred on the context. Pure function of o: same input, same pixels.
-  function draw(c, o) {
+  // opaque: fill the wall colour first (on-screen preview only; exports stay transparent).
+  function draw(c, o, opaque) {
     c.save();
-    c.fillStyle = WALL_BG;
-    c.fillRect(0, 0, W, H);
+    if (opaque) {
+      c.fillStyle = WALL_BG;
+      c.fillRect(0, 0, W, H);
+    }
     if (!o.text.trim()) { c.restore(); return; }
 
     var px = o.size;
@@ -109,11 +112,20 @@
     c.restore();
   }
 
-  function render() { draw(ctx, current()); }
+  function render() { draw(ctx, current(), true); }
+
+  // PNG for storage: same drawing, no background fill, so the corners are transparent.
+  function exportPng(o) {
+    var c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    draw(c.getContext('2d'), o, false);
+    return c.toDataURL('image/png');
+  }
 
   // Insert text at the caret, keeping the input's maxlength.
   function insertAtCaret(ch) {
-    if (input.value.length >= Number(input.maxLength)) { showMsg('Message is full (40 characters).', true); return; }
+    if (input.value.length >= Number(input.maxLength)) { showMsg(t('studio.msgFull'), true); return; }
     var start = input.selectionStart == null ? input.value.length : input.selectionStart;
     var end = input.selectionEnd == null ? start : input.selectionEnd;
     input.setRangeText(ch, start, end, 'end');
@@ -127,7 +139,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = ch;
-      b.setAttribute('aria-label', 'Insert ' + ch);
+      b.setAttribute('aria-label', t('studio.insert', { ch: ch }));
       if (lang) b.lang = lang;
       b.addEventListener('click', function () { insertAtCaret(ch); });
       box.appendChild(b);
@@ -163,7 +175,7 @@
       var load = document.createElement('button');
       load.type = 'button';
       load.className = 'thumb';
-      load.setAttribute('aria-label', 'Load piece: ' + p.text);
+      load.setAttribute('aria-label', t('studio.loadPiece', { text: p.text }));
       var img = document.createElement('img');
       img.src = p.png;
       img.alt = p.text;
@@ -173,8 +185,8 @@
       var del = document.createElement('button');
       del.type = 'button';
       del.className = 'del';
-      del.textContent = 'Delete';
-      del.setAttribute('aria-label', 'Delete piece: ' + p.text);
+      del.textContent = t('studio.delete');
+      del.setAttribute('aria-label', t('studio.deletePiece', { text: p.text }));
       del.addEventListener('click', function () { deletePiece(p.id); });
 
       li.appendChild(load);
@@ -190,19 +202,17 @@
     $('fill').value = p.colors.fill;
     $('outline').value = p.colors.outline;
     render();
-    showMsg('Loaded piece.', false);
+    showMsg(t('studio.msgLoaded'), false);
     input.focus();
   }
 
   function deletePiece(id) {
     storePieces(loadPieces().filter(function (p) { return p.id !== id; }));
     renderSaved();
-    showMsg('Piece deleted.', false);
+    showMsg(t('studio.msgDeleted'), false);
   }
 
-  function savePiece() {
-    var o = current();
-    if (!o.text.trim()) { showMsg('Write something first.', true); input.focus(); return; }
+  function storePiece(o) {
     render();
     var piece = {
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
@@ -210,16 +220,36 @@
       style: o.style,
       colors: { fill: o.fill, outline: o.outline },
       created: new Date().toISOString(),
-      png: canvas.toDataURL('image/png')
+      png: exportPng(o)
     };
     try {
       storePieces(loadPieces().concat([piece]));
     } catch (e) {
-      showMsg('Could not save: browser storage is full. Delete some pieces first.', true);
-      return;
+      showMsg(t('studio.msgStorageFull'), true);
+      return null;
     }
     renderSaved();
-    showMsg('Saved.', false);
+    return piece;
+  }
+
+  function savePiece() {
+    var o = current();
+    if (!o.text.trim()) { showMsg(t('studio.msgEmpty'), true); input.focus(); return; }
+    if (storePiece(o)) showMsg(t('studio.msgSaved'), false);
+  }
+
+  // Hands the piece to the game: reuses an identical saved piece, otherwise saves one first.
+  function useOnWall() {
+    var o = current();
+    if (!o.text.trim()) { showMsg(t('studio.msgEmpty'), true); input.focus(); return; }
+    var same = loadPieces().filter(function (p) {
+      return p.text === o.text && p.style === o.style &&
+        p.colors && p.colors.fill === o.fill && p.colors.outline === o.outline;
+    }).pop();
+    var piece = same || storePiece(o);
+    if (!piece) return;
+    localStorage.setItem('gw.current', piece.id);
+    location.href = 'index.html';
   }
 
   function reset() {
@@ -236,6 +266,8 @@
   }
 
   function init() {
+    applyI18n();
+    canvas.setAttribute('aria-label', t('studio.canvasLabel'));
     buildChips('latin', LATIN);
     buildChips('arabic', ARABIC, 'ar');
     buildChips('symbols', SYMBOLS);
@@ -251,6 +283,7 @@
       r.addEventListener('change', render);
     });
     $('save').addEventListener('click', savePiece);
+    $('useWall').addEventListener('click', useOnWall);
     $('reset').addEventListener('click', reset);
 
     renderSaved();

@@ -6,3 +6,4 @@
 - 2026-12-13 M1-2/3 done: 4 translations, check-i18n OK
 - 2026-12-13 M1-4 done; fixed mirrored pad + tiny Arabic text. Headless click issue was the intro overlay (#introSkip)
 - 2026-12-13 M3-2/3/4 done + studio i18n/handoff; e2e studio->wall test passes; 14 tests
+- 2026-12-14 M1-5 done; 18 tests. Open: Arabic map labels overflow their dark box; hidden level shows empty box ('?' not in bitmap font, pre-existing)

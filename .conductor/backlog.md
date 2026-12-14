@@ -32,4 +32,4 @@ Rule: parallel tasks own separate files.
 - [ ] M5-2 Full smoke tests en + ar, then push (approval)
 
 ## Later (v2+): one city per milestone (Paris, Istanbul, Dakar, ...), online gallery.
-- [ ] M1-5 Remaining hard-coded canvas text (map labels BRUXELLES/BY NIGHT, SAUT/SPRAY pad, boss lines COUPABLE/BANG, signs) through t()
+- [x] M1-5 Remaining hard-coded canvas text (map labels BRUXELLES/BY NIGHT, SAUT/SPRAY pad, boss lines COUPABLE/BANG, signs) through t()
